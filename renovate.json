@@ -8,5 +8,11 @@
   ],
   "ignorePresets": [
     ":semanticPrefixFixDepsChoreOthers"
-  ]
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": ["dev.folia:folia-api"],
+      "schedule": ["* * 10 * *"]
+    }
+  ],
 }
