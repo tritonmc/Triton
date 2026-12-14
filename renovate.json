@@ -4,15 +4,19 @@
     "config:recommended",
     "helpers:pinGitHubActionDigests",
     ":label(type:chore)",
-    ":configMigration"
+    ":configMigration",
   ],
   "ignorePresets": [
-    ":semanticPrefixFixDepsChoreOthers"
+    ":semanticPrefixFixDepsChoreOthers",
   ],
   "packageRules": [
     {
       "matchPackageNames": ["dev.folia:folia-api"],
-      "schedule": ["* * 10 * *"]
-    }
+      "schedule": ["* * 10 * *"],
+    },
+    {
+      "matchPackageNames": ["com.github.retrooper:packetevents-*"],
+      "enabled": false,
+    },
   ],
 }
