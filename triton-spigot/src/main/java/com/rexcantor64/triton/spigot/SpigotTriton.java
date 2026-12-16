@@ -121,7 +121,7 @@ public class SpigotTriton extends Triton<SpigotLanguagePlayer, SpigotBridgeManag
         Bukkit.getPluginManager().registerEvents(new BukkitListener(), getJavaPlugin());
 
         if (getConfig().isBehindProxy()) {
-            if (!isSpigotProxyMode() && !isPaperProxyMode()) {
+            if (!isPaper26_4ProxyMode() && !isSpigotProxyMode() && !isPaperProxyMode()) {
                 getLogger().logError("DANGER! DANGER! DANGER!");
                 getLogger().logError("Proxy mode is enabled on Triton but disabled on Spigot!");
                 getLogger().logError("A malicious player can run ANY command as the server.");
@@ -248,7 +248,7 @@ public class SpigotTriton extends Triton<SpigotLanguagePlayer, SpigotBridgeManag
      */
     public boolean isSpigotProxyMode() {
         try {
-            Class<?> spigotConfigClass = ReflectionUtils.getClass("org.spigotmc.SpigotConfig");
+            Class<?> spigotConfigClass = ReflectionUtils.getClassOrNull("org.spigotmc.SpigotConfig");
             if (spigotConfigClass == null) {
                 return false;
             }
@@ -281,6 +281,25 @@ public class SpigotTriton extends Triton<SpigotLanguagePlayer, SpigotBridgeManag
                 return false;
             }
             return (boolean) velocityEnabled;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Use reflection to check if this Paper server has velocity modern forwarding enabled on paper-global.yml.
+     * This is used to show a warning if Paper is in proxy mode, but the server is not.
+     *
+     * @return Whether this Spigot server has velocity forwarding enabled on paper-global.yml.
+     */
+    public boolean isPaper26_4ProxyMode() {
+        try {
+            Object serverConfig = Bukkit.class.getMethod("getServerConfig").invoke(null);
+            Object proxyEnabled = ReflectionUtils.getMethod(serverConfig, "isProxyEnabled");
+            if (proxyEnabled == null) {
+                return false;
+            }
+            return (boolean) proxyEnabled;
         } catch (Exception e) {
             return false;
         }
